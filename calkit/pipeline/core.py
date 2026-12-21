@@ -4731,7 +4731,11 @@ def to_dvc(
         # DVC errors out (FileIsGitIgnored) if dvc.lock is Git-ignored, so make
         # sure it isn't---this keeps both status and pipeline runs working
         calkit.dvc.ensure_dvc_lock_not_ignored(wdir)
-    return dvc_stages
+
+        from calkit.pipeline.duplicates import check_duplicate_outputs
+        
+    check_duplicate_outputs(dvc_stages)
+        return dvc_stages
 
 
 def get_concurrent_scheduler_stages(ck_info: dict) -> list[str]:
